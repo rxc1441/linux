@@ -1,5 +1,9 @@
-# SPDX-License-Identifier: GPL-2.0-only
-# Copyright (C) 2026 Robert Cocker <rcocker87@gmail.com>
+/*
+* Copyright (C) 2026 Robert Cocker <rceacct@proton.me>
+*
+* SPDX-License-Identifier: GPL-2.0-only
+*/
+
 name: Kernel Uptime
 
 on:
@@ -14,32 +18,32 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout your fork
-      uses: actions/checkout@v4
+    - name: Kernel checkout
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0 
 
-    - name: Add upstream and fetch
+    - name: Add kernel and fetch update
       run: |
         git remote add upstream https://github.com/torvalds/linux.git
         git fetch upstream
 
-    - name: Merge upstream changes
+    - name: Merge kernel changes
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
  
-        git merge upstream/master --no-commit --no-ff || echo "Merge prepared"
+        git merge upstream/master --no-commit --no-ff || echo "Kernel merge initialized"
         if git ls-files -u | grep -v README > /dev/null; then
           git merge --abort
-          echo "Conflicts beyond README detected - aborting"
+          echo "Merge conflicts beyond README detected - aborting"
           exit 1
         fi
         git checkout HEAD -- README README.md || true
         git rm --cached README README.md 2>/dev/null || true
         git add README* || true
-        git commit -m "Sync upstream/master (preserve README at fork)" || echo "No changes to commit"
+        git commit -m "Sync upstream/master (preserve README at kernel)" || echo "No changes to commit"
 
-    - name: Push changes to fork
+    - name: Push changes
       run: |
         git push origin main
